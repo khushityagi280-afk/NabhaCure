@@ -1,0 +1,17 @@
+{
+  "name": "NabhaCure — Rural Healthcare",
+  "short_name": "NabhaCure",
+  "description": "AI-assisted rural healthcare web app",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F8F7",
+  "theme_color": "#0E7C66",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

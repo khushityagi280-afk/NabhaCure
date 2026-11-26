@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0E7C66" />
+    <meta name="description" content="NabhaCure — AI-assisted rural healthcare. Symptom checker, doctors, appointments, medicines." />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>NabhaCure — Rural Healthcare</title>
+    <script>
+      // Dev-only kill switch. A service worker cached from an earlier session can
+      // serve stale modules and cause a white screen. Unregister it and clear
+      // caches before the app boots. Only reload when a service worker is
+      // actually controlling this page — reloading otherwise just aborts the
+      // in-flight module requests (net::ERR_ABORTED) with no benefit.
+      if ("%MODE%" === "development" && "serviceWorker" in navigator) {
+        var KEY = "nabhacure-sw-killswitch";
+        var controlled = !!navigator.serviceWorker.controller;
+        navigator.serviceWorker.getRegistrations().then(function (regs) {
+          regs.forEach(function (r) { r.unregister(); });
+          var clearCaches = window.caches
+            ? caches.keys().then(function (keys) {
+                return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+              })
+            : Promise.resolve();
+          clearCaches.then(function () {
+            if (controlled && !sessionStorage.getItem(KEY)) {
+              sessionStorage.setItem(KEY, "1");
+              location.reload();
+            }
+          });
+        });
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
